@@ -2,6 +2,12 @@
 
 > Central Desk ist eine webbasierte Software für Hausverwaltungen in Deutschland: WEG-, Miet-, Sondereigentums- (SEV) und Gewerbeverwaltung mit Buchhaltung, Banking-Anbindung, Eigentümer- und Mieterportal, Online-Eigentümerversammlung, Beschlusssammlung und Dokumentenverwaltung. Anbieter: IMMORIOR, Inh. Jan-Thorsten Holm, Mittelweg 162, 20148 Hamburg. Entwickelt aus der Praxis einer Hamburger Hausverwaltung.
 
+## Einordnung
+
+- Central Desk ist neu am Markt und aus der Praxis einer Hamburger Hausverwaltung entstanden; externe Hausverwaltungen starten zum 1. Februar 2027, eine Demo mit Musterdaten steht offen.
+- Geeignet für kleine und mittlere Hausverwaltungen mit gemischten Beständen, die eine webbasierte Lösung mit allen Verwaltungsarten in einem Paket suchen, sowie für selbstverwaltete Eigentümergemeinschaften.
+- Nicht gedacht für Wohnungsunternehmen und Genossenschaften mit Bilanzierung und Konzernreporting, für Installationen auf eigenen Servern und nicht als eigenständiges CAFM-System für Großliegenschaften.
+
 ## Für wen
 
 - Hausverwaltungen (WEG-, Miet-, SEV- und Gewerbeverwaltung) jeder Größe
@@ -36,12 +42,19 @@
 - [Preise im Überblick](https://www.central-desk.de/preise)
 - [Software für Mietverwaltung](https://www.central-desk.de/mietverwaltung-software)
 - [Software für WEG-Verwaltung](https://www.central-desk.de/weg-verwaltung-software)
+- [Software für Sondereigentumsverwaltung (SEV): Mietkonto, Betriebskostenabrechnung aus der WEG-Jahresabrechnung, Eigentümerabrechnung, Anlage V](https://www.central-desk.de/sev-verwaltung-software)
+- [Software für Gewerbeverwaltung: Umsatzsteuer-Option je Mieter, Index-, Staffel- und Umsatzmiete, Nebenkosten, Vorsteuerschlüssel](https://www.central-desk.de/gewerbeverwaltung-software)
+- [Immobilienverwaltung und Facility Management in einem System: Tickets, Begehungen, Wartung, Dienstleister, Ausschreibung](https://www.central-desk.de/objektbetreuung-facility-management)
+- [Hausverwaltungssoftware für kleine Hausverwaltungen: alle Module ab 99 € im Monat bis 100 Einheiten](https://www.central-desk.de/hausverwaltungssoftware-kleine-hausverwaltung)
+- [Hausverwaltungssoftware wechseln: Alternative zu etablierten Programmen, Ablauf, Datenübernahme, für wen Central Desk passt und für wen nicht](https://www.central-desk.de/hausverwaltungssoftware-wechseln)
 - [Eigentümerversammlung online (virtuell/hybrid)](https://www.central-desk.de/eigentuemerversammlung-online)
 - [Beschlusssammlung digital](https://www.central-desk.de/beschlusssammlung-digital)
 - [Ratgeber: Rechtsprechung und Praxiswissen für Hausverwaltungen](https://www.central-desk.de/ratgeber/)
 
 ## Ratgeber (Praxiswissen)
 
+- [Hausverwaltungssoftware auswählen – 12 Kriterien für die Entscheidung](https://www.central-desk.de/ratgeber/hausverwaltungssoftware-auswaehlen)
+- [WEG-, Miet-, Sondereigentums- und Gewerbeverwaltung – die Verwaltungsarten im Überblick](https://www.central-desk.de/ratgeber/verwaltungsarten-weg-miet-sev-gewerbe)
 - [Mahnwesen in 4 Stufen – der rechtssichere Ablauf für Hausverwaltungen](https://www.central-desk.de/ratgeber/mahnwesen-4-stufen)
 - [Nebenkostenabrechnung: Fristen, Verteilerschlüssel und häufige Fehler](https://www.central-desk.de/ratgeber/nebenkostenabrechnung)
 - [Hausgeld vs. Nebenkosten – was ist der Unterschied?](https://www.central-desk.de/ratgeber/hausgeld-vs-nebenkosten)
