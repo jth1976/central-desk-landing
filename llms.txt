@@ -53,6 +53,8 @@
 
 ## Ratgeber (Praxiswissen)
 
+- [Betriebskostenabrechnung für die vermietete Eigentumswohnung – von der WEG-Abrechnung zum Mieter](https://www.central-desk.de/ratgeber/betriebskostenabrechnung-vermietete-eigentumswohnung)
+- [Verwalterwechsel in der WEG – Übergabe von Unterlagen, Konten und Daten](https://www.central-desk.de/ratgeber/verwalterwechsel-weg-uebergabe)
 - [Hausverwaltungssoftware auswählen – 12 Kriterien für die Entscheidung](https://www.central-desk.de/ratgeber/hausverwaltungssoftware-auswaehlen)
 - [WEG-, Miet-, Sondereigentums- und Gewerbeverwaltung – die Verwaltungsarten im Überblick](https://www.central-desk.de/ratgeber/verwaltungsarten-weg-miet-sev-gewerbe)
 - [Mahnwesen in 4 Stufen – der rechtssichere Ablauf für Hausverwaltungen](https://www.central-desk.de/ratgeber/mahnwesen-4-stufen)
