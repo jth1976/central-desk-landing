@@ -2289,8 +2289,11 @@ input[type=range].calc-slider::-moz-range-thumb{width:22px;height:22px;border-ra
         <div class="fg">
           <div class="fg-group"><label class="fg-label">Vorname *</label><input type="text" class="fg-inp" id="f-vorname" placeholder="Max" required></div>
           <div class="fg-group"><label class="fg-label">Nachname *</label><input type="text" class="fg-inp" id="f-nachname" placeholder="Mustermann" required></div>
-          <div class="fg-group full"><label class="fg-label">Ich bin</label><select class="fg-inp" id="f-rolle"><option value="">Bitte wählen</option><option>Hausverwaltung</option><option>Privater Vermieter</option><option>WEG-Selbstverwalter / Beirat</option><option>Sonstiges</option></select></div>
+          <div class="fg-group full"><label class="fg-label">Ich bin</label><select class="fg-inp" id="f-rolle" onchange="anfrageRolle()"><option value="">Bitte wählen</option><option>Hausverwaltung</option><option>Privater Vermieter</option><option>WEG-Selbstverwalter / Beirat</option><option>Sonstiges</option></select></div>
           <div class="fg-group full"><label class="fg-label">Firma (falls vorhanden)</label><input type="text" class="fg-inp" id="f-firma" placeholder="z. B. Muster Hausverwaltung GmbH"></div>
+          <div class="fg-group" id="f-anschrift-1" style="display:none;"><label class="fg-label">Straße und Hausnummer</label><input type="text" class="fg-inp" id="f-strasse" placeholder="Musterstraße 1" autocomplete="street-address"></div>
+          <div class="fg-group" id="f-anschrift-2" style="display:none;"><label class="fg-label">PLZ und Ort</label><input type="text" class="fg-inp" id="f-plzort" placeholder="20148 Hamburg"></div>
+          <div class="fg-group full" id="f-anschrift-hinweis" style="display:none;margin-top:-6px;"><span style="font-size:11.5px;color:rgba(255,255,255,.5);">Ihre Anschrift steht in den Vertragsunterlagen, die wir Ihnen zusenden. Mit der Angabe geht es schneller.</span></div>
           <div class="fg-group"><label class="fg-label">E-Mail *</label><input type="email" class="fg-inp" id="f-email" placeholder="max@muster.de" required></div>
           <div class="fg-group"><label class="fg-label">Telefon</label><input type="tel" class="fg-inp" id="f-tel" placeholder="+49 40 ..."></div>
           <div class="fg-group">
@@ -2335,7 +2338,7 @@ input[type=range].calc-slider::-moz-range-thumb{width:22px;height:22px;border-ra
       <div id="fs" style="position:relative;z-index:1;">
         <div style="font-size:40px;margin-bottom:14px;">✅</div>
         <h3 style="font-family:'Playfair Display',serif;font-size:22px;color:#4ADE80;margin-bottom:8px;">Anfrage erhalten!</h3>
-        <p style="font-size:13px;color:rgba(255,255,255,.6);">Wir melden uns innerhalb von 24 Stunden bei Ihnen.<br>Die Zugangsdaten zur Demo haben wir Ihnen bereits per E-Mail geschickt – schauen Sie auch in Ihrem Spam-Ordner nach.</p>
+        <p style="font-size:13px;color:rgba(255,255,255,.6);">Sie erhalten in der Regel innerhalb eines Werktags Ihre Vertragsunterlagen per E-Mail oder eine Rückmeldung von uns.<br>Eine Bestätigung mit den nächsten Schritten ist bereits unterwegs – schauen Sie auch in Ihrem Spam-Ordner nach.</p>
       </div>
     </div>
   </div>
@@ -2699,6 +2702,12 @@ async function submitSignup() {
   }
 }
 
+// Anschrift nur für Verbraucherpakete (private Vermieter, WEG-Selbstverwalter): sie steht im Vertrag
+function anfrageRolle(){
+  var v=(document.getElementById('f-rolle')||{}).value||'', an=/Vermieter|WEG/.test(v);
+  ['f-anschrift-1','f-anschrift-2','f-anschrift-hinweis'].forEach(function(i){ var e=document.getElementById(i); if(e) e.style.display=an?'':'none'; });
+  var t=document.getElementById('f-tarif'); if(t && !t.value){ for(var i=0;i<t.options.length;i++){ if((v==='Privater Vermieter' && /^Vermieter/.test(t.options[i].text)) || (/^WEG/.test(v) && /^WEG-Selbst/.test(t.options[i].text))){ t.selectedIndex=i; break; } } }
+}
 function submitDemo(){
   var v=document.getElementById('f-vorname').value.trim();
   var n=document.getElementById('f-nachname').value.trim();
@@ -2716,6 +2725,9 @@ function submitDemo(){
       einheiten:document.getElementById('f-einh').value,
       system:document.getElementById('f-sys').value,
       tarif:document.getElementById('f-tarif').value,
+      rolle:(document.getElementById('f-rolle')||{}).value||'',
+      strasse:(document.getElementById('f-strasse')||{value:''}).value.trim(),
+      plz_ort:(document.getElementById('f-plzort')||{value:''}).value.trim(),
       quelle:'central-desk.de',ts:new Date().toISOString()})
   }).catch(function(){}).finally(function(){
     document.getElementById('demo-inner').style.display='none';
