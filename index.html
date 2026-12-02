@@ -2290,10 +2290,11 @@ input[type=range].calc-slider::-moz-range-thumb{width:22px;height:22px;border-ra
           <div class="fg-group"><label class="fg-label">Vorname *</label><input type="text" class="fg-inp" id="f-vorname" placeholder="Max" required></div>
           <div class="fg-group"><label class="fg-label">Nachname *</label><input type="text" class="fg-inp" id="f-nachname" placeholder="Mustermann" required></div>
           <div class="fg-group full"><label class="fg-label">Ich bin</label><select class="fg-inp" id="f-rolle" onchange="anfrageRolle()"><option value="">Bitte wählen</option><option>Hausverwaltung</option><option>Privater Vermieter</option><option>WEG-Selbstverwalter / Beirat</option><option>Sonstiges</option></select></div>
-          <div class="fg-group full"><label class="fg-label">Firma (falls vorhanden)</label><input type="text" class="fg-inp" id="f-firma" placeholder="z. B. Muster Hausverwaltung GmbH"></div>
-          <div class="fg-group" id="f-anschrift-1" style="display:none;"><label class="fg-label">Straße und Hausnummer</label><input type="text" class="fg-inp" id="f-strasse" placeholder="Musterstraße 1" autocomplete="street-address"></div>
-          <div class="fg-group" id="f-anschrift-2" style="display:none;"><label class="fg-label">PLZ und Ort</label><input type="text" class="fg-inp" id="f-plzort" placeholder="20148 Hamburg"></div>
-          <div class="fg-group full" id="f-anschrift-hinweis" style="display:none;margin-top:-6px;"><span style="font-size:11.5px;color:rgba(255,255,255,.5);">Ihre Anschrift steht in den Vertragsunterlagen, die wir Ihnen zusenden. Mit der Angabe geht es schneller.</span></div>
+          <div class="fg-group full"><label class="fg-label" id="f-firma-label">Firma (falls vorhanden)</label><input type="text" class="fg-inp" id="f-firma" placeholder="z. B. Muster Hausverwaltung GmbH"></div>
+          <div style="position:absolute;left:-9999px;height:0;overflow:hidden;" aria-hidden="true"><label>Website<input type="text" id="f-website" tabindex="-1" autocomplete="off"></label></div>
+          <div class="fg-group" id="f-anschrift-1" style="display:none;"><label class="fg-label">Straße und Hausnummer *</label><input type="text" class="fg-inp" id="f-strasse" placeholder="Musterstraße 1" autocomplete="street-address"></div>
+          <div class="fg-group" id="f-anschrift-2" style="display:none;"><label class="fg-label">PLZ und Ort *</label><input type="text" class="fg-inp" id="f-plzort" placeholder="20148 Hamburg"></div>
+          <div class="fg-group full" id="f-anschrift-hinweis" style="display:none;margin-top:-6px;"><span style="font-size:11.5px;color:rgba(255,255,255,.5);">Sie melden sich direkt an: Nach der Bestätigung Ihrer E-Mail-Adresse sehen Sie Ihre Vertragsunterlagen mit Preis und Laufzeit. Verbindlich wird es erst, wenn Sie dort abschließen. Die Anschrift steht im Vertrag.</span></div>
           <div class="fg-group"><label class="fg-label">E-Mail *</label><input type="email" class="fg-inp" id="f-email" placeholder="max@muster.de" required></div>
           <div class="fg-group"><label class="fg-label">Telefon</label><input type="tel" class="fg-inp" id="f-tel" placeholder="+49 40 ..."></div>
           <div class="fg-group">
@@ -2332,7 +2333,7 @@ input[type=range].calc-slider::-moz-range-thumb{width:22px;height:22px;border-ra
             <input type="checkbox" id="f-ds" required>
             Ich stimme der Verarbeitung meiner Daten gemäß <a href="/datenschutz" target="_blank" style="color:rgba(255,255,255,.6);text-decoration:underline;">Datenschutzerklärung</a> zu. Keine Weitergabe an Dritte.
           </label>
-          <button class="fg-submit" onclick="submitDemo()">📋 Anfrage senden</button>
+          <button class="fg-submit" id="f-absenden" onclick="submitDemo()">📋 Anfrage senden</button>
         </div>
       </div>
       <div id="fs" style="position:relative;z-index:1;">
@@ -2707,9 +2708,39 @@ async function submitSignup() {
 function anfrageRolle(){
   var v=(document.getElementById('f-rolle')||{}).value||'', an=/Vermieter|WEG/.test(v);
   ['f-anschrift-1','f-anschrift-2','f-anschrift-hinweis'].forEach(function(i){ var e=document.getElementById(i); if(e) e.style.display=an?'':'none'; });
-  var t=document.getElementById('f-tarif'); if(t && !t.value){ for(var i=0;i<t.options.length;i++){ if((v==='Privater Vermieter' && /^Vermieter/.test(t.options[i].text)) || (/^WEG/.test(v) && /^WEG-Selbst/.test(t.options[i].text))){ t.selectedIndex=i; break; } } }
+  var selbst=anmeldungPaket();
+  var fl=document.getElementById('f-firma-label'), ff=document.getElementById('f-firma'); if(fl&&ff){ fl.textContent = selbst==='weg_selbst' ? 'Name der Eigentümergemeinschaft *' : 'Firma (falls vorhanden)'; ff.placeholder = selbst==='weg_selbst' ? 'z. B. GdWE Musterstraße 4, Musterstadt' : 'z. B. Muster Hausverwaltung GmbH'; ff.parentElement.style.display = selbst==='vermieter' ? 'none' : ''; }
+  var bt=document.getElementById('f-absenden'); if(bt) bt.textContent = selbst ? '✅ Jetzt anmelden' : '📋 Anfrage senden';
+  ['f-einh','f-sys'].forEach(function(i){ var e=document.getElementById(i); if(e&&e.parentElement) e.parentElement.style.display = selbst ? 'none' : ''; });
+  var t=document.getElementById('f-tarif'); if(t&&t.parentElement) t.parentElement.style.display = selbst ? 'none' : ''; if(t && !t.value){ for(var i=0;i<t.options.length;i++){ if((v==='Privater Vermieter' && /^Vermieter/.test(t.options[i].text)) || (/^WEG/.test(v) && /^WEG-Selbst/.test(t.options[i].text))){ t.selectedIndex=i; break; } } }
+}
+// Selbstanmeldung (02.12.2026): private Vermieter und WEG-Selbstverwalter melden sich direkt an – E-Mail bestätigen, Vertrag ansehen, abschließen.
+// Hausverwaltungen stellen weiter eine Anfrage (individuelles Angebot).
+function anmeldungPaket(){ var v=(document.getElementById('f-rolle')||{}).value||''; return v==='Privater Vermieter' ? 'vermieter' : /^WEG-Selbstverwalter/.test(v) ? 'weg_selbst' : ''; }
+function submitAnmeldung(paket){
+  var g=function(i){ return ((document.getElementById(i)||{}).value||'').trim(); };
+  var v=g('f-vorname'), n=g('f-nachname'), e=g('f-email'), str=g('f-strasse'), ort=g('f-plzort'), gem=g('f-firma');
+  if(!v||!n){alert('Bitte Vor- und Nachname angeben.');return;}
+  if(!e||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)){alert('Bitte eine gültige E-Mail-Adresse angeben.');return;}
+  if(str.length<3||!/^\d{4,5}\s+\S/.test(ort)){alert('Bitte Straße sowie PLZ und Ort angeben – die Anschrift steht im Vertrag.');return;}
+  if(paket==='weg_selbst'&&gem.length<3){alert('Bitte den Namen der Eigentümergemeinschaft angeben.');return;}
+  if(!document.getElementById('f-ds').checked){alert('Bitte stimmen Sie der Datenschutzerklärung zu.');return;}
+  var btn=document.getElementById('f-absenden'); btn.textContent='Wird übermittelt…'; btn.disabled=true;
+  fetch('https://wild-queen-7dc5.jth1976.workers.dev/anmeldung/start',{ method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({ paket:paket, vorname:v, nachname:n, email:e, strasse:str, plz_ort:ort, tel:g('f-tel'), gemeinschaft:gem, website:g('f-website'), ds:true }) })
+  .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ return { ok:r.ok&&d.ok, d:d }; }); })
+  .then(function(x){
+    if(!x.ok){ alert(x.d.error||'Die Anmeldung konnte nicht gesendet werden. Bitte versuchen Sie es später noch einmal.'); btn.disabled=false; btn.textContent='✅ Jetzt anmelden'; return; }
+    document.getElementById('demo-inner').style.display='none';
+    var fs=document.getElementById('fs'); fs.style.display='block';
+    var h=fs.querySelector('h3'), p=fs.querySelector('p');
+    if(h) h.textContent='Fast geschafft – bitte E-Mail bestätigen';
+    if(p) p.innerHTML='Wir haben Ihnen eine E-Mail an <strong>'+e.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</strong> geschickt. Mit dem Link darin bestätigen Sie Ihre Adresse und kommen direkt zu Ihren Vertragsunterlagen.<br>Der Link ist 48 Stunden gültig – schauen Sie auch in Ihrem Spam-Ordner nach.';
+  })
+  .catch(function(){ alert('Die Verbindung ist fehlgeschlagen. Bitte versuchen Sie es noch einmal.'); btn.disabled=false; btn.textContent='✅ Jetzt anmelden'; });
 }
 function submitDemo(){
+  var _selbst=anmeldungPaket(); if(_selbst){ submitAnmeldung(_selbst); return; }
   var v=document.getElementById('f-vorname').value.trim();
   var n=document.getElementById('f-nachname').value.trim();
   var e=document.getElementById('f-email').value.trim();
