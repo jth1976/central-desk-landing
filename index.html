@@ -2292,9 +2292,9 @@ input[type=range].calc-slider::-moz-range-thumb{width:22px;height:22px;border-ra
           <div class="fg-group full"><label class="fg-label">Ich bin</label><select class="fg-inp" id="f-rolle" onchange="anfrageRolle()"><option value="">Bitte wählen</option><option>Hausverwaltung</option><option>Privater Vermieter</option><option>WEG-Selbstverwalter / Beirat</option><option>Sonstiges</option></select></div>
           <div class="fg-group full"><label class="fg-label" id="f-firma-label">Firma (falls vorhanden)</label><input type="text" class="fg-inp" id="f-firma" placeholder="z. B. Muster Hausverwaltung GmbH"></div>
           <div style="position:absolute;left:-9999px;height:0;overflow:hidden;" aria-hidden="true"><label>Website<input type="text" id="f-website" tabindex="-1" autocomplete="off"></label></div>
-          <div class="fg-group" id="f-anschrift-1" style="display:none;"><label class="fg-label">Straße und Hausnummer *</label><input type="text" class="fg-inp" id="f-strasse" placeholder="Musterstraße 1" autocomplete="street-address"></div>
-          <div class="fg-group" id="f-anschrift-2" style="display:none;"><label class="fg-label">PLZ und Ort *</label><input type="text" class="fg-inp" id="f-plzort" placeholder="20148 Hamburg"></div>
-          <div class="fg-group full" id="f-anschrift-hinweis" style="display:none;margin-top:-6px;"><span style="font-size:11.5px;color:rgba(255,255,255,.5);">Sie melden sich direkt an: Nach der Bestätigung Ihrer E-Mail-Adresse sehen Sie Ihre Vertragsunterlagen mit Preis und Laufzeit. Verbindlich wird es erst, wenn Sie dort abschließen. Die Anschrift steht im Vertrag.</span></div>
+          <div class="fg-group" id="f-anschrift-1"><label class="fg-label" id="f-strasse-label">Straße und Hausnummer</label><input type="text" class="fg-inp" id="f-strasse" placeholder="Musterstraße 1" autocomplete="street-address"></div>
+          <div class="fg-group" id="f-anschrift-2"><label class="fg-label" id="f-plzort-label">PLZ und Ort</label><input type="text" class="fg-inp" id="f-plzort" placeholder="20148 Hamburg"></div>
+          <div class="fg-group full" id="f-anschrift-hinweis" style="margin-top:-6px;"><span id="f-anschrift-text" style="font-size:11.5px;color:rgba(255,255,255,.5);">Die Anschrift steht in Ihren Vertragsunterlagen. Mit der Angabe können wir sie ohne Rückfrage vorbereiten.</span></div>
           <div class="fg-group"><label class="fg-label">E-Mail *</label><input type="email" class="fg-inp" id="f-email" placeholder="max@muster.de" required></div>
           <div class="fg-group"><label class="fg-label">Telefon</label><input type="tel" class="fg-inp" id="f-tel" placeholder="+49 40 ..."></div>
           <div class="fg-group">
@@ -2707,7 +2707,10 @@ async function submitSignup() {
 // Anschrift nur für Verbraucherpakete (private Vermieter, WEG-Selbstverwalter): sie steht im Vertrag
 function anfrageRolle(){
   var v=(document.getElementById('f-rolle')||{}).value||'', an=/Vermieter|WEG/.test(v);
-  ['f-anschrift-1','f-anschrift-2','f-anschrift-hinweis'].forEach(function(i){ var e=document.getElementById(i); if(e) e.style.display=an?'':'none'; });
+  // Anschrift: immer sichtbar (auch Hausverwaltungen – sie steht im Vertrag); Pflicht nur bei der direkten Anmeldung
+  var sl=document.getElementById('f-strasse-label'), pl=document.getElementById('f-plzort-label'), at=document.getElementById('f-anschrift-text');
+  if(sl) sl.textContent='Straße und Hausnummer'+(an?' *':''); if(pl) pl.textContent='PLZ und Ort'+(an?' *':'');
+  if(at) at.textContent = an ? 'Sie melden sich direkt an: Nach der Bestätigung Ihrer E-Mail-Adresse sehen Sie Ihre Vertragsunterlagen mit Preis und Laufzeit. Verbindlich wird es erst, wenn Sie dort abschließen. Die Anschrift steht im Vertrag.' : 'Die Anschrift steht in Ihren Vertragsunterlagen. Mit der Angabe können wir sie ohne Rückfrage vorbereiten.';
   var selbst=anmeldungPaket();
   var fl=document.getElementById('f-firma-label'), ff=document.getElementById('f-firma'); if(fl&&ff){ fl.textContent = selbst==='weg_selbst' ? 'Name der Eigentümergemeinschaft *' : 'Firma (falls vorhanden)'; ff.placeholder = selbst==='weg_selbst' ? 'z. B. GdWE Musterstraße 4, Musterstadt' : 'z. B. Muster Hausverwaltung GmbH'; ff.parentElement.style.display = selbst==='vermieter' ? 'none' : ''; }
   var bt=document.getElementById('f-absenden'); if(bt) bt.textContent = selbst ? '✅ Jetzt anmelden' : '📋 Anfrage senden';
