@@ -47,6 +47,7 @@
 - [Software für Sondereigentumsverwaltung (SEV): Mietkonto, Betriebskostenabrechnung aus der WEG-Jahresabrechnung, Eigentümerabrechnung, Anlage V](https://www.central-desk.de/sev-verwaltung-software)
 - [Software für Gewerbeverwaltung: Umsatzsteuer-Option je Mieter, Index-, Staffel- und Umsatzmiete, Nebenkosten, Vorsteuerschlüssel](https://www.central-desk.de/gewerbeverwaltung-software)
 - [Immobilienverwaltung und Facility Management in einem System: Tickets, Begehungen, Wartung, Dienstleister, Ausschreibung](https://www.central-desk.de/objektbetreuung-facility-management)
+- [Software für private Vermieter: Paket Vermieter, 4,90 € je Einheit und Monat inkl. USt, mindestens 5, höchstens 20 eigene Einheiten](https://www.central-desk.de/vermieter-software)
 - [Hausverwaltungssoftware für kleine Hausverwaltungen: alle Module ab 99 € im Monat bis 100 Einheiten](https://www.central-desk.de/hausverwaltungssoftware-kleine-hausverwaltung)
 - [Hausverwaltungssoftware wechseln: Alternative zu etablierten Programmen, Ablauf, Datenübernahme, für wen Central Desk passt und für wen nicht](https://www.central-desk.de/hausverwaltungssoftware-wechseln)
 - [Eigentümerversammlung online (virtuell/hybrid)](https://www.central-desk.de/eigentuemerversammlung-online)
