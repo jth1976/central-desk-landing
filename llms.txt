@@ -14,13 +14,14 @@
 - Private Vermieter, die ihre Wohnungen, Häuser oder Gewerbeflächen selbst verwalten (Mietbuchhaltung mit Bankabgleich, Betriebskostenabrechnung, Mahnwesen, Auswertung je Objekt und Anlage V)
 - Gemeinschaften der Wohnungseigentümer ohne externen Verwalter (Paket „WEG-Selbstverwaltung“)
 
-## Preise (Stand November 2026)
+## Preise (Stand Dezember 2026)
 
 - Professional: 99 € im Monat zzgl. USt, bis 100 Verwaltungseinheiten, alle Module, KI bis 100 Anfragen im Monat
 - Business: 149 € im Monat zzgl. USt, bis 250 Verwaltungseinheiten, alle Module, KI unbegrenzt
 - Enterprise: ab 229 € im Monat zzgl. USt, 500 Einheiten inklusive, jede weitere 0,45 €, ohne Obergrenze
 - Jährliche Zahlung: 10 % Nachlass; 2-Jahresvertrag: 15 % Nachlass; keine Einrichtungsgebühr, keine Modulpreise
 - WEG-Selbstverwaltung: 9,99 € je Einheit und Monat inkl. USt, 12 Monate Mindestlaufzeit, danach monatlich kündbar, 14 Tage Widerrufsrecht
+- Vermieter (private Vermieter mit eigenem Bestand): 4,90 € je Einheit und Monat inkl. USt, berechnet werden mindestens 5 Einheiten (24,50 € im Monat), höchstens 20 Einheiten; Zahlung jährlich im Voraus, 12 Monate Mindestlaufzeit, danach monatlich kündbar, 14 Tage Widerrufsrecht; ohne WEG-, SEV- und Makler-Module
 - Kostenlose Demo mit Musterdaten vor Vertragsschluss
 
 ## Funktionen
