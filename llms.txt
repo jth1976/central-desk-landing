@@ -16,7 +16,7 @@
 
 ## Preise (Stand Dezember 2026)
 
-- Professional: 99 € im Monat zzgl. USt, bis 100 Verwaltungseinheiten, alle Module, KI bis 100 Anfragen im Monat
+- Professional: 99 € im Monat zzgl. USt, bis 100 Verwaltungseinheiten, alle Module, KI bis 500 Anfragen im Monat
 - Business: 149 € im Monat zzgl. USt, bis 250 Verwaltungseinheiten, alle Module, KI unbegrenzt
 - Enterprise: ab 229 € im Monat zzgl. USt, 500 Einheiten inklusive, jede weitere 0,45 €, ohne Obergrenze
 - Jährliche Zahlung: 10 % Nachlass; 2-Jahresvertrag: 15 % Nachlass; keine Einrichtungsgebühr, keine Modulpreise

@@ -2140,7 +2140,7 @@ input[type=range].calc-slider::-moz-range-thumb{width:22px;height:22px;border-ra
   </div>
   <div class="price-note-top reveal" style="text-align:center;margin-bottom:32px;font-size:14px;color:#6b7280;">
     Alle Tarife: Alle Module inklusive &middot; Keine Setup-Gebühr &middot; Keine Modulpreise &middot; Zahlung monatlich oder jährlich im Voraus (&minus;10 %) &middot; Gründerkunden-Tarif: jährlich im Voraus &middot; Preise zzgl. gesetzlicher USt<br>
-    <span style="color:#d97706;font-weight:600;">⚠ Buchhaltung: Early Access. KI im Paket Professional max. 100 Anfragen/Monat, ab Business unbegrenzt.</span><br>
+    <span style="color:#d97706;font-weight:600;">⚠ Buchhaltung: Early Access. KI im Paket Professional max. 500 Anfragen/Monat, ab Business unbegrenzt.</span><br>
     <span style="font-size:12px;">Banking-Integration via <strong>BANKSapi BANKS/Connect</strong> (BaFin-reguliert, ISO 27001, 3.000+ Banken)</span>
   </div>
   <div class="gk-box reveal" id="gruenderkunden">
@@ -2160,7 +2160,7 @@ input[type=range].calc-slider::-moz-range-thumb{width:22px;height:22px;border-ra
         <li>Alle 110+ Module inklusive</li>
         <li>WEG, Miet-, SEV- &amp; Gewerbeverwaltung</li>
         <li>Eigentümer- &amp; Mieterportal</li>
-        <li>Banking / BANKSapi &middot; BVED &middot; KI <span style="background:#FEF3C7;color:#92400E;border-radius:4px;padding:1px 6px;font-size:10px;font-weight:700;white-space:nowrap;">max. 100 KI/Mt</span></li>
+        <li>Banking / BANKSapi &middot; BVED &middot; KI <span style="background:#FEF3C7;color:#92400E;border-radius:4px;padding:1px 6px;font-size:10px;font-weight:700;white-space:nowrap;">max. 500 KI/Mt</span></li>
         <li>CRM &middot; Makler &middot; DMS &middot; E-Signing</li>
         <li>Keine Einrichtungsgebühr</li>
       </ul>
@@ -2557,7 +2557,7 @@ function calcUpdate() {
   var tier, base, note;
   if (einh <= 100) {
     tier = 'Professional'; base = 99.00;
-    note = 'Professional &mdash; bis 100 Einheiten &middot; Alle 110+ Module inklusive &middot; KI 100 Anfragen/Monat';
+    note = 'Professional &mdash; bis 100 Einheiten &middot; Alle 110+ Module inklusive &middot; KI 500 Anfragen/Monat';
   } else if (einh <= 250) {
     tier = 'Business'; base = 149.00;
     note = 'Business &mdash; bis 250 Einheiten &middot; Alle Module, KI unbegrenzt &middot; IMMI als Add-on';
