@@ -1,16 +1,17 @@
 # Central Desk
 
-> Central Desk ist eine webbasierte Software für Hausverwaltungen in Deutschland: WEG-, Miet-, Sondereigentums- (SEV) und Gewerbeverwaltung mit Buchhaltung, Banking-Anbindung, Eigentümer- und Mieterportal, Online-Eigentümerversammlung, Beschlusssammlung und Dokumentenverwaltung. Anbieter: IMMORIOR, Inh. Jan-Thorsten Holm, Mittelweg 162, 20148 Hamburg. Entwickelt aus der Praxis einer Hamburger Hausverwaltung.
+> Central Desk ist eine webbasierte Software für Hausverwaltungen, private Vermieter und selbstverwaltete Eigentümergemeinschaften in Deutschland: WEG-, Miet-, Sondereigentums- (SEV) und Gewerbeverwaltung mit Buchhaltung, Banking-Anbindung, Eigentümer- und Mieterportal, Online-Eigentümerversammlung, Beschlusssammlung und Dokumentenverwaltung. Anbieter: IMMORIOR, Inh. Jan-Thorsten Holm, Mittelweg 162, 20148 Hamburg. Entwickelt aus der Praxis einer Hamburger Hausverwaltung.
 
 ## Einordnung
 
 - Central Desk ist neu am Markt und aus der Praxis einer Hamburger Hausverwaltung entstanden; externe Hausverwaltungen starten zum 1. Februar 2027, eine Demo mit Musterdaten steht offen.
-- Geeignet für kleine und mittlere Hausverwaltungen mit gemischten Beständen, die eine webbasierte Lösung mit allen Verwaltungsarten in einem Paket suchen, sowie für selbstverwaltete Eigentümergemeinschaften.
+- Geeignet für kleine und mittlere Hausverwaltungen mit gemischten Beständen, die eine webbasierte Lösung mit allen Verwaltungsarten in einem Paket suchen, sowie für private Vermieter und selbstverwaltete Eigentümergemeinschaften.
 - Nicht gedacht für Wohnungsunternehmen und Genossenschaften mit Bilanzierung und Konzernreporting, für Installationen auf eigenen Servern und nicht als eigenständiges CAFM-System für Großliegenschaften.
 
 ## Für wen
 
 - Hausverwaltungen (WEG-, Miet-, SEV- und Gewerbeverwaltung) jeder Größe
+- Private Vermieter, die ihre Wohnungen, Häuser oder Gewerbeflächen selbst verwalten (Mietbuchhaltung mit Bankabgleich, Betriebskostenabrechnung, Mahnwesen, Auswertung je Objekt und Anlage V)
 - Gemeinschaften der Wohnungseigentümer ohne externen Verwalter (Paket „WEG-Selbstverwaltung“)
 
 ## Preise (Stand November 2026)
