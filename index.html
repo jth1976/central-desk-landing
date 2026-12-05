@@ -135,6 +135,13 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:64px;background:rgba(
 .mod-card:hover{border-color:var(--orange);box-shadow:var(--shadow);transform:translateY(-3px);}
 .mod-card:hover::after{transform:scaleX(1);}
 .mod-icon{font-size:26px;margin-bottom:10px;}
+/* IMMI als Figur (05.12.2026): schwebt leicht, hüpft beim Überfahren der Karte; ohne Bewegung bei „weniger Bewegung“ */
+.immi-fig{display:block;width:76px;height:76px;margin:-6px 0 6px -6px;object-fit:contain;transform-origin:50% 90%;animation:immiSchwebt 3.6s ease-in-out infinite;}
+.immi-fig-gross{width:104px;height:104px;margin:-10px 0;flex-shrink:0;}
+@keyframes immiSchwebt{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-5px) rotate(1.5deg)}}
+@keyframes immiHuepft{0%,100%{transform:translateY(0) scale(1)}30%{transform:translateY(-10px) scale(1.06)}60%{transform:translateY(0) scale(.98)}}
+.mod-card:hover .immi-fig,.addon-box:hover .immi-fig{animation:immiHuepft .6s ease-out 1;}
+@media (prefers-reduced-motion: reduce){.immi-fig,.mod-card:hover .immi-fig,.addon-box:hover .immi-fig{animation:none;}}
 .mod-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--navy);margin-bottom:7px;}
 .mod-desc{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:10px;}
 .mod-feats{display:flex;flex-direction:column;gap:3px;}
@@ -923,7 +930,7 @@ input[type=range].calc-slider::-moz-range-thumb{width:22px;height:22px;border-ra
       </div>
 
       <div class="mod-card">
-        <div class="mod-icon">🤖</div>
+        <img class="immi-fig" src="/immi-winken.webp" width="76" height="76" alt="IMMI, das Maskottchen des KI-Assistenten von Central Desk, winkt" loading="lazy" decoding="async">
         <div class="mod-title">IMMI — KI-Telefonassistent</div>
         <div class="mod-desc">KI-Telefondienst der rund um die Uhr Anrufe entgegennimmt, Anliegen aufnimmt und weiterleitet.</div>
         <div class="mod-feats">
@@ -2202,7 +2209,7 @@ input[type=range].calc-slider::-moz-range-thumb{width:22px;height:22px;border-ra
     </div>
   </div>
   <div class="addon-box reveal">
-    <div class="addon-icon">🤖</div>
+    <img class="immi-fig immi-fig-gross" src="/immi-liste.webp" width="104" height="104" alt="IMMI mit Checkliste" loading="lazy" decoding="async">
     <div class="addon-body">
       <div class="addon-title">IMMI &mdash; KI-Telefonassistent (Add-on ab Business)</div>
       <div class="addon-desc">IMMI nimmt Anrufe entgegen, spricht auf Deutsch, nimmt Schadensmeldungen auf und leitet weiter. Claude AI + ElevenLabs Voice + Deepgram STT. Inkl. 1 Rufnummer + 500 Freiminuten/Monat. Darüber: 0,09&nbsp;&euro;/Minute.</div>
