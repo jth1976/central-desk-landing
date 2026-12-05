@@ -32,7 +32,7 @@
 - Banking über BANKSapi (BaFin-reguliert): Kontoabgleich, SEPA-Lastschrift
 - Eigentümer-, Mieter- und Beiratsportal: Dokumente, Nachrichten, Schadensmeldungen
 - Dokumentenverwaltung (DMS), E-Signing, Ticket- und Schadensmanagement, Handwerker- und Dienstleisterverwaltung
-- KI-Assistent, Paragraf-Radar für aktuelle Rechtsprechung
+- KI-Assistent IMMI (Fragen zum Bestand, Texte, Auskunft im Portal und Website-Chat; Telefonassistent als Add-on), Paragraf-Radar für aktuelle Rechtsprechung
 - Hosting in Frankfurt am Main, Daten je Mandant getrennt, Auftragsverarbeitungsvertrag nach Art. 28 DSGVO
 
 ## Seiten
