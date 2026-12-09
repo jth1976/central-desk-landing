@@ -2329,9 +2329,9 @@ input[type=range].calc-slider::-moz-range-thumb{width:22px;height:22px;border-ra
             </select>
           </div>
           <div class="fg-group">
-            <label class="fg-label">Gewünschter Tarif</label>
+            <label class="fg-label">Gewünschter Tarif *</label>
             <select class="fg-inp" id="f-tarif">
-              <option value="">Bitte wählen (optional)</option>
+              <option value="">Bitte wählen</option>
               <option>Gründerkunden-Tarif — bitte Platz reservieren (Professional 69 € · Business 104 € · Enterprise ab 159 €)</option>
               <option>Basic — bis 50 Einheiten (59 €/Monat)</option>
               <option>Professional — bis 100 Einheiten (99 €/Monat)</option>
@@ -2342,6 +2342,7 @@ input[type=range].calc-slider::-moz-range-thumb{width:22px;height:22px;border-ra
               <option>Noch nicht sicher</option>
             </select>
           </div>
+          <div class="fg-group full" id="f-nachricht-gruppe"><label class="fg-label">Ihre Nachricht (optional)</label><textarea class="fg-inp" id="f-nachricht" rows="3" maxlength="2000" placeholder="Was ist Ihnen besonders wichtig? Fragen, Wünsche, gewünschter Starttermin …" style="resize:vertical;"></textarea></div>
           <label class="fg-check">
             <input type="checkbox" id="f-ds" required>
             Ich stimme der Verarbeitung meiner Daten gemäß <a href="/datenschutz" target="_blank" style="color:rgba(255,255,255,.6);text-decoration:underline;">Datenschutzerklärung</a> zu. Keine Weitergabe an Dritte.
@@ -2733,6 +2734,7 @@ function anfrageRolle(){
   var fl=document.getElementById('f-firma-label'), ff=document.getElementById('f-firma'); if(fl&&ff){ fl.textContent = selbst==='weg_selbst' ? 'Name der Eigentümergemeinschaft *' : 'Firma (falls vorhanden)'; ff.placeholder = selbst==='weg_selbst' ? 'z. B. GdWE Musterstraße 4, Musterstadt' : 'z. B. Muster Hausverwaltung GmbH'; ff.parentElement.style.display = selbst==='vermieter' ? 'none' : ''; }
   var bt=document.getElementById('f-absenden'); if(bt) bt.textContent = selbst ? '✅ Jetzt anmelden' : '📋 Anfrage senden';
   ['f-einh','f-sys'].forEach(function(i){ var e=document.getElementById(i); if(e&&e.parentElement) e.parentElement.style.display = selbst ? 'none' : ''; });
+  var ng=document.getElementById('f-nachricht-gruppe'); if(ng) ng.style.display = selbst ? 'none' : '';   // Freitext nur bei der Anfrage (die direkte Anmeldung führt ohne Rückfrage zu den Vertragsunterlagen)
   var t=document.getElementById('f-tarif'); if(t&&t.parentElement) t.parentElement.style.display = selbst ? 'none' : ''; if(t && !t.value){ for(var i=0;i<t.options.length;i++){ if((v==='Privater Vermieter' && /^Vermieter/.test(t.options[i].text)) || (/^WEG/.test(v) && /^WEG-Selbst/.test(t.options[i].text))){ t.selectedIndex=i; break; } } }
 }
 // Selbstanmeldung (02.12.2026): private Vermieter und WEG-Selbstverwalter melden sich direkt an – E-Mail bestätigen, Vertrag ansehen, abschließen.
@@ -2768,6 +2770,7 @@ function submitDemo(){
   var ds=document.getElementById('f-ds').checked;
   if(!v||!n){alert('Bitte Vor- und Nachname angeben.');return;}
   if(!e||!e.includes('@')){alert('Bitte eine gültige E-Mail-Adresse angeben.');return;}
+  if(!document.getElementById('f-tarif').value){alert('Bitte wählen Sie einen Tarif – oder „Noch nicht sicher“, dann beraten wir Sie.');document.getElementById('f-tarif').focus();return;}
   if(!ds){alert('Bitte stimmen Sie der Datenschutzerklärung zu.');return;}
   var btn=document.querySelector('#demo-inner .fg-submit');
   btn.textContent='Wird übermittelt…';btn.disabled=true;
@@ -2781,6 +2784,7 @@ function submitDemo(){
       rolle:(document.getElementById('f-rolle')||{}).value||'',
       strasse:(document.getElementById('f-strasse')||{value:''}).value.trim(),
       plz_ort:(document.getElementById('f-plzort')||{value:''}).value.trim(),
+      nachricht:(document.getElementById('f-nachricht')||{value:''}).value.trim(),
       quelle:'central-desk.de',ts:new Date().toISOString()})
   }).catch(function(){}).finally(function(){
     document.getElementById('demo-inner').style.display='none';
