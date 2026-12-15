@@ -367,6 +367,7 @@
       </div>
       <div class="fg"><label for="s-msg">Ihr Vorhaben</label><textarea id="s-msg" placeholder="Hintergrund, geplante Verwaltungsarten, Zeitplan, Fragen …"></textarea></div>
       <div class="fg fg-check"><input id="s-ds" type="checkbox"><label for="s-ds">Ich habe die <a href="/datenschutz" target="_blank">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verarbeitet werden.</label></div>
+      <div class="fg fg-check" id="s-werbung-zeile"><input id="s-werbung" type="checkbox"><label for="s-werbung">Optional: Ja, ich möchte von Central Desk per E-Mail über Neuigkeiten und Angebote informiert werden. Diese Einwilligung kann ich jederzeit widerrufen – über den Abmelde-Link in jeder E-Mail oder per Nachricht an hello@central-desk.de. Sie erhalten dazu eine E-Mail zur Bestätigung.</label></div>
       <button class="fg-submit" onclick="submitStart()">Gründungsgespräch anfragen</button>
     </div>
     <div id="start-ok" class="form-ok" style="display:none;">✅ Danke – Ihre Anfrage ist bei uns. Wir melden uns innerhalb von zwei Werktagen mit Terminvorschlägen.<br><small style="color:#6b7280;">Sie erreichen uns auch direkt unter <a href="mailto:hello@central-desk.de">hello@central-desk.de</a>.</small></div>
@@ -408,7 +409,7 @@ function submitStart(){
   var btn=document.querySelector('#start-inner .fg-submit'); btn.textContent='Wird übermittelt…'; btn.disabled=true;
   fetch('https://wild-queen-7dc5.jth1976.workers.dev/kontakt',{
     method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({name:name,email:email,betreff:'Central Desk Start – Gründungsgespräch',nachricht:text,quelle:'central-desk.de/hausverwaltung-gruenden',ts:new Date().toISOString()})
+    body:JSON.stringify({name:name,email:email,betreff:'Central Desk Start – Gründungsgespräch',nachricht:text,werbung:!!(document.getElementById('s-werbung')||{}).checked,quelle:'central-desk.de/hausverwaltung-gruenden',ts:new Date().toISOString()})
   }).catch(function(){}).finally(function(){
     document.getElementById('start-inner').style.display='none';
     document.getElementById('start-ok').style.display='block';

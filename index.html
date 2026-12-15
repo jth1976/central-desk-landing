@@ -2477,6 +2477,10 @@ input[type=range].calc-slider::-moz-range-thumb{width:22px;height:22px;border-ra
             </select>
           </div>
           <div class="fg-group full"><label class="fg-label">Nachricht *</label><textarea class="fg-inp" id="c-msg" rows="4" placeholder="Ihre Anfrage..." style="resize:vertical;"></textarea></div>
+          <label class="fg-check" id="c-werbung-zeile">
+            <input type="checkbox" id="c-werbung">
+            <span>Optional: Ja, ich möchte von Central Desk per E-Mail über Neuigkeiten und Angebote informiert werden. Diese Einwilligung kann ich jederzeit widerrufen – über den Abmelde-Link in jeder E-Mail oder per Nachricht an hello@central-desk.de. Sie erhalten dazu eine E-Mail zur Bestätigung.</span>
+          </label>
           <button class="fg-submit" onclick="submitContact()">Nachricht senden</button>
         </div>
       </div>
@@ -2833,7 +2837,7 @@ function submitContact(){
     method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({name:name,email:email,
       betreff:document.getElementById('c-betreff').value,
-      nachricht:msg,quelle:'central-desk.de Kontaktformular',ts:new Date().toISOString()})
+      nachricht:msg,werbung:!!(document.getElementById('c-werbung')||{}).checked,quelle:'central-desk.de Kontaktformular',ts:new Date().toISOString()})
   }).catch(function(){}).finally(function(){
     document.getElementById('contact-inner').style.display='none';
     document.getElementById('cs').style.display='block';
